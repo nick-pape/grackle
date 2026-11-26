@@ -68,7 +68,7 @@ The root `.env.example` documents every supported environment variable with defa
 - After switching branches or merging main (lockfile may have changed)
 - After changing any `package.json` (then `rush update` if install tells you to)
 
-`rush build` does NOT install dependencies — you must run `rush install` separately. If dependencies seem broken (empty `node_modules`, missing binaries like `tsc`), use `rush install --purge` to blow away all `node_modules` and reinstall from scratch.
+`rush build` does NOT install dependencies — you must run `rush install` separately. If dependencies seem broken (empty `node_modules`, missing binaries like `tsc`), re-run `rush install`. **Do not use `rush install --purge`** unless the pnpm store itself is corrupted — `--purge` clears the entire store and forces a full re-download, which is extremely slow and almost never needed.
 
 ```bash
 # Install dependencies and build all packages
@@ -77,6 +77,9 @@ rush install && rush build
 
 # Build a single package
 rush build -t @grackle-ai/<package>
+
+# Rebuild ignoring cache (use when build cache serves stale/empty dist)
+rush rebuild -t @grackle-ai/<package>
 
 # Run proto codegen (from packages/common)
 npx buf generate
