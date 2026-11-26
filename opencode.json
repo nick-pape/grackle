@@ -1,11 +1,10 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "vllm/devstral",
+  "model": "llamacpp/qwen36",
   "mcp": {
-    "qdrant": {
+    "qdrant-search": {
       "type": "remote",
-      "url": "http://127.0.0.1:7436/mcp",
-      "enabled": true
+      "url": "http://127.0.0.1:7436/mcp"
     }
   }
 }
